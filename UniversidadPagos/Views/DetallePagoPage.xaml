@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UniversidadPagos.Views.DetallePagoPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="Transparent">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#0D1B6E" Offset="0.0"/>
+            <GradientStop Color="#0A2540" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="20,50,20,16"
+              ColumnDefinitions="Auto,*" BackgroundColor="White">
+            <Button Grid.Column="0" Text="←" FontSize="22"
+                    TextColor="Black" BackgroundColor="Transparent"
+                    Command="{Binding BackCommand}"/>
+            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                <Label Text="{Binding NombreHeader}" TextColor="Black"
+                       FontSize="16" FontAttributes="Bold"/>
+                <Label Text="Detalle de Pago" TextColor="#90A4AE" FontSize="12"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Contenido -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,16" Spacing="16">
+
+                <!-- Ficha de pago -->
+                <Border BackgroundColor="White" Stroke="black"
+                        StrokeThickness="1" Padding="20,18">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text=" Referencia de Pago" TextColor="#4FC3F7"
+                               FontSize="14" FontAttributes="Bold"/>
+                        <BoxView HeightRequest="1" Color="Black"/>
+
+                        <Grid ColumnDefinitions="*,*"
+                              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                              RowSpacing="10">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Referencia Numérica:" TextColor="#90A4AE" FontSize="12"/>
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding Referencia}"
+                                   TextColor="Black" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="End"/>
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="Total a Pagar:" TextColor="#90A4AE" FontSize="12"/>
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding TotalTexto}"
+                                   TextColor="Black" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="End"/>
+
+                            <Label Grid.Row="2" Grid.Column="0" Text="Matrícula:" TextColor="#90A4AE" FontSize="12"/>
+                            <Label Grid.Row="2" Grid.Column="1" Text="{Binding Matricula}"
+                                   TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+
+                            <Label Grid.Row="3" Grid.Column="0" Text="Nombre del Alumno:" TextColor="#90A4AE" FontSize="12"/>
+                            <Label Grid.Row="3" Grid.Column="1" Text="{Binding NombreAlumno}"
+                                   TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+
+                            <Label Grid.Row="4" Grid.Column="0" Text="Concepto de Pago:" TextColor="#90A4AE" FontSize="12"/>
+                            <Label Grid.Row="4" Grid.Column="1" Text="{Binding Concepto}"
+                                   TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+
+                            <Label Grid.Row="5" Grid.Column="0" Text="Período:" TextColor="#90A4AE" FontSize="12"/>
+                            <Label Grid.Row="5" Grid.Column="1" Text="{Binding Periodo}"
+                                   TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+
+                            <Label Grid.Row="6" Grid.Column="0" Text="Fecha de Vencimiento:" TextColor="#90A4AE" FontSize="12"/>
+                            <Label Grid.Row="6" Grid.Column="1" Text="{Binding FechaVenc}"
+                                   TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+
+                            <Label Grid.Row="7" Grid.Column="0" Text="Semestre:" TextColor="#90A4AE" FontSize="12"/>
+                            <Label Grid.Row="7" Grid.Column="1" Text="{Binding SemestreTexto}"
+                                   TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+                        </Grid>
+
+                        <!-- Beca -->
+                        <Border IsVisible="{Binding TieneBeca}"
+                                BackgroundColor="#1B5E2020" Stroke="#4CAF5040"
+                                StrokeThickness="1" Padding="12,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10"/>
+                            </Border.StrokeShape>
+                            <Label Text="{Binding TextoBeca}" TextColor="#81C784" FontSize="12"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Método de pago -->
+                <Label Text="Selecciona método de pago" TextColor="#B0C4FF"
+                       FontSize="14" FontAttributes="Bold"/>
+
+                <Border BackgroundColor="White" Stroke="Black"
+                        StrokeThickness="1" Padding="16,14">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="14">
+
+                        <!-- Opción Tarjeta -->
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SeleccionarTarjetaCommand}"/>
+                            </Grid.GestureRecognizers>
+                            <Ellipse Grid.Column="0" WidthRequest="22" HeightRequest="22"
+                                     StrokeThickness="2" VerticalOptions="Center">
+                                <Ellipse.Stroke>
+                                    <SolidColorBrush Color="{Binding MetodoTarjeta, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#1565C0|#FFFFFF40'}"/>
+                                </Ellipse.Stroke>
+                                <Ellipse.Fill>
+                                    <SolidColorBrush Color="{Binding MetodoTarjeta, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#1565C0|Transparent'}"/>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0" Spacing="2">
+                                <Label Text="Pago con Tarjeta" TextColor="Black" FontSize="14"/>
+                                <Label Text="Débito o Crédito" TextColor="Black" FontSize="11"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <BoxView HeightRequest="1" Color="Black"/>
+
+                        <!-- Opción Banco -->
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SeleccionarBancoCommand}"/>
+                            </Grid.GestureRecognizers>
+                            <Ellipse Grid.Column="0" WidthRequest="22" HeightRequest="22"
+                                     StrokeThickness="2" VerticalOptions="Center">
+                                <Ellipse.Stroke>
+                                    <SolidColorBrush Color="{Binding MetodoBanco, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#1565C0|#FFFFFF40'}"/>
+                                </Ellipse.Stroke>
+                                <Ellipse.Fill>
+                                    <SolidColorBrush Color="{Binding MetodoBanco, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#1565C0|Transparent'}"/>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0" Spacing="2">
+                                <Label Text="Pagar en Banco" TextColor="Black" FontSize="14"/>
+                                <Label Text="Ventanilla con referencia numérica" TextColor="Black" FontSize="11"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Botón Pagar -->
+        <Border Grid.Row="2" BackgroundColor="#0A2540"
+                Stroke="Black" StrokeThickness="1" Padding="20,12,20,28">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0"/>
+            </Border.StrokeShape>
+            <Button Text="{Binding TextoBotonPagar}"
+                    Command="{Binding PagarCommand}"
+                    BackgroundColor="#1565C0" TextColor="Black"
+                    FontSize="16" FontAttributes="Bold"
+                    CornerRadius="14" HeightRequest="52"/>
+        </Border>
+    </Grid>
+</ContentPage>

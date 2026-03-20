@@ -1,0 +1,251 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>UniversidadPagos</name>
+    </assembly>
+    <members>
+        <member name="T:UniversidadPagos.Data.SimulatedDatabase">
+            <summary>
+            Base de datos simulada (hardcoded).
+            Incluye alumnos con distintos escenarios:
+              - Alumno normal (sin bloqueo)
+              - Alumno con materia en oportunidad especial (bloqueado)
+              - Alumno con documentos faltantes (bloqueado)
+              - Alumno con ambos bloqueos
+            </summary>
+        </member>
+        <member name="P:UniversidadPagos.Data.SimulatedDatabase.MateriaAlumnos">
+            <summary>
+            Oportunidad 6 = ESPECIAL → bloquea el pago del alumno
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Alumno.ActualizarPromedio(System.Decimal,System.Int32)">
+            <summary>
+            Actualiza el promedio general del alumno.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Alumno.AvanzarSemestre(System.Int32)">
+            <summary>
+            Avanza al alumno al siguiente semestre.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Alumno.EstaEnUltimoSemestre">
+            <summary>
+            Indica si el alumno ya está en su último semestre (semestre 9+).
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.AlumnoPeriodo.ActualizarPromedio(System.Decimal,System.Int32)">
+            <summary>
+            Actualiza el promedio semestral del alumno en este periodo.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.AlumnoPeriodo.AprobóSemestre">
+            <summary>
+            Indica si el alumno aprobó el semestre (promedio >= 70).
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Beca.CalcularDescuento(System.Decimal)">
+            <summary>
+            Calcula el monto de descuento que aplica sobre un monto base.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Beca.AplicarBeca(System.Decimal)">
+            <summary>
+            Calcula el monto final después de aplicar la beca.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Carrera.ActualizarNombre(System.String,System.Int32)">
+            <summary>
+            Actualiza el nombre de la carrera.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.ConceptoPago.Actualizar(System.String,System.String,System.Int32)">
+            <summary>
+            Actualiza el nombre y descripción del concepto de pago.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Documento.CambiarObligatorio(System.Boolean,System.Int32)">
+            <summary>
+            Cambia si el documento es obligatorio o no.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.DocumentoAlumno.MarcarEntregado(System.Int32)">
+            <summary>
+            Marca el documento como entregado.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.DocumentoAlumno.MarcarNoEntregado(System.Int32)">
+            <summary>
+            Marca el documento como no entregado.
+            </summary>
+        </member>
+        <member name="T:UniversidadPagos.Models.PagoPendienteDto">
+            <summary>
+            DTO usado en la pantalla Home para mostrar pagos pendientes con contexto completo.
+            No hereda de EntidadBase porque es un objeto de transferencia, no una entidad de BD.
+            </summary>
+        </member>
+        <member name="T:UniversidadPagos.Models.BloqueoInfo">
+            <summary>
+            Contiene los motivos por los cuales se bloquea el pago de un alumno.
+            No hereda de EntidadBase porque es un objeto de resultado, no una entidad de BD.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.BloqueoInfo.AgregarMotivo(System.String)">
+            <summary>
+            Agrega un motivo de bloqueo y activa la bandera Bloqueado.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.BloqueoInfo.ObtenerResumen">
+            <summary>
+            Devuelve todos los motivos concatenados en un solo texto.
+            </summary>
+        </member>
+        <member name="T:UniversidadPagos.Models.EntidadBase">
+            <summary>
+            Clase base para todas las entidades del sistema.
+            Contiene las propiedades de auditoría comunes a todas las tablas.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.EntidadBase.RegistrarModificacion(System.Int32)">
+            <summary>
+            Marca la entidad como modificada actualizando fecha y usuario.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.EntidadBase.Desactivar(System.Int32)">
+            <summary>
+            Desactiva lógicamente la entidad (borrado suave).
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.EntidadBase.Reactivar(System.Int32)">
+            <summary>
+            Reactiva una entidad previamente desactivada.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Materia.Actualizar(System.String,System.String,System.Int32)">
+            <summary>
+            Actualiza el nombre y descripción de la materia.
+            </summary>
+        </member>
+        <member name="P:UniversidadPagos.Models.MateriaAlumno.EsEspecial">
+            <summary>
+            Oportunidad 6 = ESPECIAL → bloquea el pago del alumno.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.MateriaAlumno.RegistrarCalificacion(System.Decimal,System.Int32)">
+            <summary>
+            Registra la calificación obtenida y evalúa si fue aprobada (>= 70).
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.MateriaAlumno.AvanzarOportunidad(System.Int32)">
+            <summary>
+            Avanza a la siguiente oportunidad cuando el alumno reprueba.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Pago.MarcarComoPagado(System.Int32)">
+            <summary>
+            Marca el pago como realizado.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Pago.AplicarDescuentoBeca(System.Decimal,System.Int32)">
+            <summary>
+            Aplica un descuento adicional por beca y recalcula el total.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Pago.GenerarReferencia">
+            <summary>
+            Genera una referencia numérica única basada en la fecha actual.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Periodo.EstaVigente">
+            <summary>
+            Indica si el periodo está actualmente en curso.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Periodo.ContienesFecha(System.DateTime)">
+            <summary>
+            Indica si una fecha dada cae dentro del periodo.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Periodo.DuracionEnDias">
+            <summary>
+            Devuelve la duración del periodo en días.
+            </summary>
+        </member>
+        <member name="P:UniversidadPagos.Models.Tarjeta.NumeroEnmascarado">
+            <summary>
+            Devuelve solo los últimos 4 dígitos para mostrar en UI.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Tarjeta.EstaVigente">
+            <summary>
+            Indica si la tarjeta ya expiró según MM/AA.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Tarjeta.EsValida">
+            <summary>
+            Valida que los datos básicos de la tarjeta sean correctos.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.TipoUsuario.ActualizarDescripcion(System.String,System.Int32)">
+            <summary>
+            Actualiza la descripción del tipo de usuario.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Usuario.ValidarContrasena(System.String)">
+            <summary>
+            Valida si la contraseña ingresada coincide con la almacenada.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Usuario.ActualizarCorreo(System.String,System.Int32)">
+            <summary>
+            Actualiza el correo electrónico del usuario.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Models.Usuario.CambiarContrasena(System.String,System.Int32)">
+            <summary>
+            Cambia la contraseña del usuario.
+            </summary>
+        </member>
+        <member name="T:UniversidadPagos.Services.AppFontResolver">
+            <summary>
+            FontResolver personalizado para que PdfSharpCore funcione en Android.
+            Lee las fuentes desde los recursos embebidos de la app.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Services.AuthService.LoginAsync(System.String,System.String)">
+            <summary>
+            Intenta iniciar sesión con matrícula y contraseña.
+            Devuelve el Alumno si las credenciales son válidas, null si no.
+            </summary>
+        </member>
+        <member name="M:UniversidadPagos.Services.PagoService.ProcesarPagoAsync(System.Int32,UniversidadPagos.Models.Tarjeta)">
+            <summary>
+            Valida el bloqueo, valida la tarjeta y marca el pago como realizado.
+            Devuelve (true, "") si todo fue bien, (false, mensaje) si hubo error.
+            </summary>
+        </member>
+        <member name="T:UniversidadPagos.ViewModels.BaseViewModel">
+            <summary>
+            Clase base para todos los ViewModels.
+            Implementa INotifyPropertyChanged y expone SetProperty para notificar cambios.
+            </summary>
+        </member>
+        <member name="T:UniversidadPagos.ViewModels.RelayCommand">
+            <summary>
+            Implementación simple de ICommand para enlazar métodos a botones/gestos.
+            </summary>
+        </member>
+        <member name="T:UniversidadPagos.ViewModels.RelayCommand`1">
+            <summary>
+            RelayCommand genérico que recibe un parámetro tipado.
+            </summary>
+        </member>
+        <member name="T:UniversidadPagos.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

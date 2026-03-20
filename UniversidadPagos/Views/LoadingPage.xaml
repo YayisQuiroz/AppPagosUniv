@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UniversidadPagos.Views.LoadingPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="Transparent">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#1A0533" Offset="0.0"/>
+            <GradientStop Color="#0D1B6E" Offset="0.5"/>
+            <GradientStop Color="#1565C0" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="24">
+
+        <Label Text="🎓" FontSize="64" HorizontalOptions="Center"/>
+
+        <Label Text="Instituto Superior Tecnológico&#10;de Monclova"
+               TextColor="White" FontSize="18" FontAttributes="Bold"
+               HorizontalTextAlignment="Center"/>
+
+        <ActivityIndicator IsRunning="True" Color="#4FC3F7"
+                           HorizontalOptions="Center"/>
+
+        <Label Text="Iniciando sistema de pagos..."
+               TextColor="#90A4AE" FontSize="13"
+               HorizontalTextAlignment="Center"/>
+
+    </VerticalStackLayout>
+</ContentPage>

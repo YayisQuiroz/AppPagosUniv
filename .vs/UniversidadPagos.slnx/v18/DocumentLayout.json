@@ -1,0 +1,88 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Isra\\source\\repos\\UniversidadPagos\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{01867767-F79A-9990-4B11-157653E483D7}|UniversidadPagos\\UniversidadPagos.csproj|c:\\users\\isra\\source\\repos\\universidadpagos\\universidadpagos\\services\\appfontresolver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01867767-F79A-9990-4B11-157653E483D7}|UniversidadPagos\\UniversidadPagos.csproj|solutionrelative:universidadpagos\\services\\appfontresolver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01867767-F79A-9990-4B11-157653E483D7}|UniversidadPagos\\UniversidadPagos.csproj|c:\\users\\isra\\source\\repos\\universidadpagos\\universidadpagos\\services\\pdfservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01867767-F79A-9990-4B11-157653E483D7}|UniversidadPagos\\UniversidadPagos.csproj|solutionrelative:universidadpagos\\services\\pdfservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01867767-F79A-9990-4B11-157653E483D7}|UniversidadPagos\\UniversidadPagos.csproj|c:\\users\\isra\\source\\repos\\universidadpagos\\universidadpagos\\viewmodels\\comprobanteviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01867767-F79A-9990-4B11-157653E483D7}|UniversidadPagos\\UniversidadPagos.csproj|solutionrelative:universidadpagos\\viewmodels\\comprobanteviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01867767-F79A-9990-4B11-157653E483D7}|UniversidadPagos\\UniversidadPagos.csproj|c:\\users\\isra\\source\\repos\\universidadpagos\\universidadpagos\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01867767-F79A-9990-4B11-157653E483D7}|UniversidadPagos\\UniversidadPagos.csproj|solutionrelative:universidadpagos\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AppFontResolver.cs",
+              "DocumentMoniker": "C:\\Users\\Isra\\source\\repos\\UniversidadPagos\\UniversidadPagos\\Services\\AppFontResolver.cs",
+              "RelativeDocumentMoniker": "UniversidadPagos\\Services\\AppFontResolver.cs",
+              "ToolTip": "C:\\Users\\Isra\\source\\repos\\UniversidadPagos\\UniversidadPagos\\Services\\AppFontResolver.cs",
+              "RelativeToolTip": "UniversidadPagos\\Services\\AppFontResolver.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAYwDoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T21:57:18.707Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MauiProgram.cs",
+              "DocumentMoniker": "C:\\Users\\Isra\\source\\repos\\UniversidadPagos\\UniversidadPagos\\MauiProgram.cs",
+              "RelativeDocumentMoniker": "UniversidadPagos\\MauiProgram.cs",
+              "ToolTip": "C:\\Users\\Isra\\source\\repos\\UniversidadPagos\\UniversidadPagos\\MauiProgram.cs",
+              "RelativeToolTip": "UniversidadPagos\\MauiProgram.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T21:52:27.08Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PdfService.cs",
+              "DocumentMoniker": "C:\\Users\\Isra\\source\\repos\\UniversidadPagos\\UniversidadPagos\\Services\\PdfService.cs",
+              "RelativeDocumentMoniker": "UniversidadPagos\\Services\\PdfService.cs",
+              "ToolTip": "C:\\Users\\Isra\\source\\repos\\UniversidadPagos\\UniversidadPagos\\Services\\PdfService.cs",
+              "RelativeToolTip": "UniversidadPagos\\Services\\PdfService.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAACEAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T01:59:24.199Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ComprobanteViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Isra\\source\\repos\\UniversidadPagos\\UniversidadPagos\\ViewModels\\ComprobanteViewModel.cs",
+              "RelativeDocumentMoniker": "UniversidadPagos\\ViewModels\\ComprobanteViewModel.cs",
+              "ToolTip": "C:\\Users\\Isra\\source\\repos\\UniversidadPagos\\UniversidadPagos\\ViewModels\\ComprobanteViewModel.cs",
+              "RelativeToolTip": "UniversidadPagos\\ViewModels\\ComprobanteViewModel.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAADsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T01:45:51.992Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

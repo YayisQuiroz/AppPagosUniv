@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UniversidadPagos.Views.PagoTarjetaPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="Transparent">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#0D1B6E" Offset="0.0"/>
+            <GradientStop Color="#0A2540" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="20,50,20,16"
+              ColumnDefinitions="Auto,*" BackgroundColor="White">
+            <Button Grid.Column="0" Text="←" FontSize="22"
+                    TextColor="White" BackgroundColor="Transparent"
+                    Command="{Binding BackCommand}"/>
+            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                <Label Text="{Binding NombreHeader}" TextColor="White"
+                       FontSize="16" FontAttributes="Bold"/>
+                <Label Text="Pago con Tarjeta" TextColor="#4FC3F7" FontSize="12"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Formulario -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,16" Spacing="16">
+
+                <!-- Tarjeta preview con gradiente -->
+                <Border HeightRequest="180" Stroke="Transparent" StrokeThickness="0" Padding="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20"/>
+                    </Border.StrokeShape>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#1565C0" Offset="0.0"/>
+                            <GradientStop Color="#4FC3F7" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid Padding="24,20" RowDefinitions="Auto,*,Auto">
+                        <Label Grid.Row="0" Text=" TARJETA DE PAGO"
+                               TextColor="Black" FontSize="11" FontAttributes="Bold"/>
+                        <Label Grid.Row="1" Text="{Binding NumeroPreview}"
+                               TextColor="Black" FontSize="22" FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="{Binding TitularPreview}"
+                                   TextColor="Black" FontSize="12"/>
+                            <Label Grid.Column="1" Text="{Binding ExpPreview}"
+                                   TextColor="Black" FontSize="12"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Campos del formulario -->
+                <Border BackgroundColor="White" Stroke="Black"
+                        StrokeThickness="1" Padding="20,18">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label Text="Nombre del Titular" TextColor="#B0C4FF"
+                               FontSize="13" FontAttributes="Bold"/>
+                        <Border BackgroundColor="White" Stroke="Black"
+                                StrokeThickness="1" HeightRequest="50">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <Entry Text="{Binding Titular}" Placeholder="Como aparece en la tarjeta"
+                                   PlaceholderColor="#607D8B" TextColor="Black"
+                                   BackgroundColor="Transparent" FontSize="14" Margin="14,0"/>
+                        </Border>
+
+                        <Label Text="Número de Tarjeta" TextColor="#B0C4FF"
+                               FontSize="13" FontAttributes="Bold"/>
+                        <Border BackgroundColor="White" Stroke="Black"
+                                StrokeThickness="1" HeightRequest="50">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <Entry Text="{Binding Numero}" Placeholder="1234 5678 1234 5678"
+                                   PlaceholderColor="#607D8B" TextColor="Black"
+                                   BackgroundColor="Transparent" Keyboard="Numeric"
+                                   MaxLength="16" FontSize="14" Margin="14,0"/>
+                        </Border>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                <Label Text="Fecha de Expiración" TextColor="#B0C4FF"
+                                       FontSize="13" FontAttributes="Bold"/>
+                                <Border BackgroundColor="White" Stroke="Black"
+                                        StrokeThickness="1" HeightRequest="50">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="12"/>
+                                    </Border.StrokeShape>
+                                    <Entry Text="{Binding Expiracion}" Placeholder="MM/AA"
+                                           PlaceholderColor="#607D8B" TextColor="Black"
+                                           BackgroundColor="Transparent" Keyboard="Numeric"
+                                           MaxLength="4" FontSize="14" Margin="14,0"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="CVV" TextColor="#B0C4FF"
+                                       FontSize="13" FontAttributes="Bold"/>
+                                <Border BackgroundColor="White" Stroke="Black"
+                                        StrokeThickness="1" HeightRequest="50">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="12"/>
+                                    </Border.StrokeShape>
+                                    <Entry Text="{Binding CVV}" Placeholder="123"
+                                           PlaceholderColor="#607D8B" TextColor="Black"
+                                           BackgroundColor="Transparent" IsPassword="True"
+                                           Keyboard="Numeric" MaxLength="4"
+                                           FontSize="14" Margin="14,0"/>
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Label Text="{Binding ErrorMessage}" TextColor="#FF6B6B"
+                               FontSize="13" HorizontalTextAlignment="Center"
+                               IsVisible="{Binding HasError}"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Resumen total -->
+                <Border BackgroundColor="#1565C020" Stroke="#1565C050"
+                        StrokeThickness="1" Padding="16,12">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14"/>
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Total a cobrar:"
+                               TextColor="#90A4AE" FontSize="13"/>
+                        <Label Grid.Column="1" Text="{Binding TotalResumen}"
+                               TextColor="#4FC3F7" FontSize="18" FontAttributes="Bold"/>
+                    </Grid>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Botón Confirmar -->
+        <Border Grid.Row="2" BackgroundColor="#0A2540"
+                Stroke="#FFFFFF15" StrokeThickness="1" Padding="20,12,20,28">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0"/>
+            </Border.StrokeShape>
+            <Button Text="{Binding TextoBtnConfirmar}"
+                    Command="{Binding ConfirmarCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    BackgroundColor="#1565C0" TextColor="White"
+                    FontSize="16" FontAttributes="Bold"
+                    CornerRadius="14" HeightRequest="52"/>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UniversidadPagos.Views.ComprobantePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="Transparent">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#0D1B6E" Offset="0.0"/>
+            <GradientStop Color="#0A2540" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="20,50,20,16" BackgroundColor="White">
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                <Label Text="{Binding NombreHeader}" TextColor="Black"
+                       FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                <Label Text="Comprobante de Pago" TextColor="Black"
+                       FontSize="12" HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Contenido -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,16" Spacing="16">
+
+                <!-- Badge éxito -->
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="10" Margin="0,8,0,0">
+                    <Border WidthRequest="80" HeightRequest="80"
+                            BackgroundColor="#1B5E20" Stroke="#4CAF50"
+                            StrokeThickness="2" HorizontalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="40"/>
+                        </Border.StrokeShape>
+                        <Label Text="✓ Listo" TextColor="#4CAF50" FontSize="40"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+
+                    <Label Text="PAGADO CON ÉXITO" TextColor="#81C784"
+                           FontSize="20" FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="{Binding FechaPago}" TextColor="#90A4AE"
+                           FontSize="12" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Ficha ticket -->
+                <Border BackgroundColor="White" Stroke="White"
+                        StrokeThickness="1" Padding="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout>
+
+                        <!-- Encabezado del ticket -->
+                        <Border BackgroundColor="#1565C015" Stroke="Transparent"
+                                StrokeThickness="0" Padding="20,14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="0"/>
+                            </Border.StrokeShape>
+                            <Label Text="📋  DETALLE DEL COMPROBANTE"
+                                   TextColor="#4FC3F7" FontSize="13" FontAttributes="Bold"/>
+                        </Border>
+
+                        <BoxView HeightRequest="1" Color="White"/>
+
+                        <VerticalStackLayout Padding="20,16" Spacing="12">
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                                  RowSpacing="10">
+
+                                <Label Grid.Row="0" Grid.Column="0" Text="Referencia Numérica:" TextColor="#90A4AE" FontSize="12"/>
+                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Referencia}"
+                                       TextColor="Black" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="End"/>
+
+                                <Label Grid.Row="1" Grid.Column="0" Text="Total Pagado:" TextColor="#90A4AE" FontSize="12"/>
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding TotalTexto}"
+                                       TextColor="Black" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="End"/>
+
+                                <Label Grid.Row="2" Grid.Column="0" Text="Matrícula:" TextColor="#90A4AE" FontSize="12"/>
+                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Matricula}"
+                                       TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+
+                                <Label Grid.Row="3" Grid.Column="0" Text="Nombre del Alumno:" TextColor="#90A4AE" FontSize="12"/>
+                                <Label Grid.Row="3" Grid.Column="1" Text="{Binding NombreAlumno}"
+                                       TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+
+                                <Label Grid.Row="4" Grid.Column="0" Text="Concepto:" TextColor="#90A4AE" FontSize="12"/>
+                                <Label Grid.Row="4" Grid.Column="1" Text="{Binding Concepto}"
+                                       TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+
+                                <Label Grid.Row="5" Grid.Column="0" Text="Período:" TextColor="#90A4AE" FontSize="12"/>
+                                <Label Grid.Row="5" Grid.Column="1" Text="{Binding Periodo}"
+                                       TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+
+                                <Label Grid.Row="6" Grid.Column="0" Text="Carrera:" TextColor="#90A4AE" FontSize="12"/>
+                                <Label Grid.Row="6" Grid.Column="1" Text="{Binding Carrera}"
+                                       TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+
+                                <Label Grid.Row="7" Grid.Column="0" Text="Semestre:" TextColor="#90A4AE" FontSize="12"/>
+                                <Label Grid.Row="7" Grid.Column="1" Text="{Binding SemestreTexto}"
+                                       TextColor="Black" FontSize="12" HorizontalTextAlignment="End"/>
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <BoxView HeightRequest="1" Color="White"/>
+
+                        <VerticalStackLayout Padding="20,12" Spacing="4">
+                            <Label Text="Método de pago:" TextColor="#90A4AE" FontSize="12"/>
+                            <Label Text="{Binding MetodoUsado}" TextColor="#4FC3F7"
+                                   FontSize="13" FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Botones -->
+        <Border Grid.Row="2" BackgroundColor="#0A2540"
+                Stroke="White" StrokeThickness="1" Padding="20,12,20,28">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0"/>
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="10">
+                <Button Text="📥 Descargar Comprobante"
+                        Command="{Binding DescargarCommand}"
+                        BackgroundColor="#1565C0" TextColor="Black"
+                        FontSize="15" FontAttributes="Bold"
+                        CornerRadius="14" HeightRequest="50"/>
+                <Button Text="Ir al Inicio"
+                        Command="{Binding InicioCommand}"
+                        BackgroundColor="White" TextColor="Black"
+                        FontSize="14" CornerRadius="14" HeightRequest="46"/>
+            </VerticalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:UniversidadPagos.Models"
+             x:Class="UniversidadPagos.Views.HomePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="Transparent">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#0D1B6E" Offset="0.0"/>
+            <GradientStop Color="#0A2540" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="20,50,20,20"
+              ColumnDefinitions="*,Auto" BackgroundColor="White">
+            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                <Label Text="Bienvenido(a)" TextColor="Black" FontSize="13"/>
+                <Label Text="{Binding NombreAlumno}" TextColor="Black"
+                       FontSize="20" FontAttributes="Bold"/>
+                <Label Text="{Binding MatriculaAlumno}" TextColor="Black" FontSize="12"/>
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="⎋" FontSize="22"
+                    TextColor="Black" BackgroundColor="Transparent"
+                    Command="{Binding LogoutCommand}" VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Contenido -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,16" Spacing="16">
+
+                <!-- Banner BLOQUEO -->
+                <Border IsVisible="{Binding EstaBloqueado}"
+                        BackgroundColor="#FF1744" Stroke="#FF6D00"
+                        StrokeThickness="1" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text=" Pago Bloqueado"
+                               TextColor="White" FontSize="16" FontAttributes="Bold"/>
+                        <Label Text="{Binding MotivoBloqueo}"
+                               TextColor="#FFCDD2" FontSize="13"/>
+                        <Label Text="{Binding DetalleBloqueo}"
+                               TextColor="#FFCDD2" FontSize="12"
+                               IsVisible="{Binding HasDetalleBloqueo}"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Tabs -->
+                <Grid ColumnDefinitions="*,*" BackgroundColor="White" HeightRequest="44">
+                    <Button Grid.Column="0" Text="Pagos Pendientes"
+                            FontSize="13" FontAttributes="Bold"
+                            BackgroundColor="#1565C0" TextColor="White"
+                            CornerRadius="12" Command="{Binding TabPagosCommand}"/>
+                    <Button Grid.Column="1" Text="Adeudo de Materias"
+                            FontSize="13" BackgroundColor="Transparent"
+                            TextColor="#90A4AE" CornerRadius="12"
+                            Command="{Binding TabAdeudosCommand}"/>
+                </Grid>
+
+                <!-- ── PAGOS PENDIENTES ── -->
+                <VerticalStackLayout IsVisible="{Binding MostrarPagos}" Spacing="12">
+                    <Label Text=" No tienes pagos pendientes."
+                           TextColor="#81C784" FontSize="14"
+                           HorizontalTextAlignment="Center"
+                           IsVisible="{Binding SinPagos}" Margin="0,16"/>
+
+                    <CollectionView ItemsSource="{Binding PagosPendientes}" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:PagoPendienteDto">
+                                <Border Margin="0,0,0,4"
+                                        BackgroundColor="White" Stroke="White"
+                                        StrokeThickness="1" Padding="0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="16"/>
+                                    </Border.StrokeShape>
+                                    <Grid RowDefinitions="Auto,Auto,Auto" Padding="16,14">
+
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                                <Label Text="{Binding Concepto}" TextColor="Black"
+                                                       FontSize="15" FontAttributes="Bold"/>
+                                                <Label Text="{Binding Periodo}" TextColor="#90A4AE" FontSize="12"/>
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="1">
+                                                <Label Text="{Binding Total, StringFormat='${0:N2}'}"
+                                                       TextColor="#4FC3F7" FontSize="18" FontAttributes="Bold"
+                                                       HorizontalTextAlignment="End"/>
+                                                <Label Text="{Binding MontoBase, StringFormat='Base: ${0:N2}'}"
+                                                       TextColor="#607D8B" FontSize="11"
+                                                       HorizontalTextAlignment="End"/>
+                                            </VerticalStackLayout>
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Margin="0,8,0,0" ColumnDefinitions="*,*">
+                                            <Label Grid.Column="0" Text="{Binding ReferenciaNumerica}"
+                                                   TextColor="#607D8B" FontSize="11"/>
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding FechaVencimiento, StringFormat='Vence: {0:dd/MM/yyyy}'}"
+                                                   TextColor="#FF8A65" FontSize="11"
+                                                   HorizontalTextAlignment="End"/>
+                                        </Grid>
+
+                                        <Button Grid.Row="2" Text="Pagar 🔒"
+                                                Margin="0,12,0,0" CornerRadius="12" HeightRequest="44"
+                                                FontSize="14" FontAttributes="Bold"
+                                                BackgroundColor="#1565C0" TextColor="White"
+                                                CommandParameter="{Binding .}"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.PagarCommand}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- ── ADEUDOS ── -->
+                <VerticalStackLayout IsVisible="{Binding MostrarAdeudos}" Spacing="12">
+                    <Label Text=" No tienes adeudos de materias."
+                           TextColor="#81C784" FontSize="14"
+                           HorizontalTextAlignment="Center"
+                           IsVisible="{Binding SinAdeudos}" Margin="0,16"/>
+
+                    <CollectionView ItemsSource="{Binding Adeudos}" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Pago">
+                                <Border Margin="0,0,0,4"
+                                        BackgroundColor="#FF174415" Stroke="#FF174440"
+                                        StrokeThickness="1" Padding="16,14">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="16"/>
+                                    </Border.StrokeShape>
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="{Binding ConceptoNombre}" TextColor="White"
+                                               FontSize="15" FontAttributes="Bold"/>
+                                        <Label Text="{Binding PeriodoNombre}" TextColor="#90A4AE" FontSize="12"/>
+                                        <Label Text="{Binding Total, StringFormat='Monto: ${0:N2}'}"
+                                               TextColor="#EF9A9A" FontSize="14" FontAttributes="Bold"/>
+                                        <Label Text="{Binding ReferenciaNumerica}"
+                                               TextColor="#607D8B" FontSize="11"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
+
+
+    
